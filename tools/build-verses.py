@@ -222,7 +222,9 @@ write(hub, head("Versets bibliques par thème : amour, paix, force, espérance |
 
 # Plan du site
 today = datetime.date.today().isoformat()
-urls = ["/", "/verset-du-jour/", "/versets-bibliques/", "/privacy/"] + [f"/versets-bibliques/{t['slug']}/" for t in THEMES] + [f"/verset-du-jour/{d['slug']}/" for d in days]
+# Accueil et confidentialité traduits : voir tools/build-i18n.py.
+LANG_DIRS = ["en", "es", "pt", "de", "it", "ja", "ko", "zh", "ru"]
+urls = ["/", "/verset-du-jour/", "/versets-bibliques/", "/privacy/"] + [u for d in LANG_DIRS for u in (f"/{d}/", f"/{d}/privacy/")] + [f"/versets-bibliques/{t['slug']}/" for t in THEMES] + [f"/verset-du-jour/{d['slug']}/" for d in days]
 open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8").write(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls)

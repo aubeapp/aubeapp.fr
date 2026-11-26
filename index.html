@@ -6,6 +6,19 @@
 <title>Aube : Verset du jour, un verset de la Bible chaque matin | App iPhone gratuite</title>
 <meta name="description" content="Aube, l’app iPhone gratuite du verset du jour : chaque matin à 6 h, un verset biblique (Louis Segond) pour commencer la journée avec la Parole de Dieu. Sans compte, sans publicité.">
 <link rel="canonical" href="https://aubeapp.fr/">
+<!--HREFLANG-->
+<link rel="alternate" hreflang="fr" href="https://aubeapp.fr/">
+<link rel="alternate" hreflang="en" href="https://aubeapp.fr/en/">
+<link rel="alternate" hreflang="es" href="https://aubeapp.fr/es/">
+<link rel="alternate" hreflang="pt-BR" href="https://aubeapp.fr/pt/">
+<link rel="alternate" hreflang="de" href="https://aubeapp.fr/de/">
+<link rel="alternate" hreflang="it" href="https://aubeapp.fr/it/">
+<link rel="alternate" hreflang="ja" href="https://aubeapp.fr/ja/">
+<link rel="alternate" hreflang="ko" href="https://aubeapp.fr/ko/">
+<link rel="alternate" hreflang="zh-Hans" href="https://aubeapp.fr/zh/">
+<link rel="alternate" hreflang="ru" href="https://aubeapp.fr/ru/">
+<link rel="alternate" hreflang="x-default" href="https://aubeapp.fr/">
+<!--/HREFLANG-->
 <meta name="apple-itunes-app" content="app-id=6824431832">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
@@ -406,6 +419,9 @@ footer {
   color: var(--ink-soft);
 }
 footer a { text-underline-offset: .2em; }
+.langs { flex-basis: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem 1.1rem; font-size: .9rem; }
+.langs a { text-decoration: none; }
+.langs a[aria-current] { color: var(--ink); font-weight: 600; }
 footer a:hover { color: var(--earth); }
 
 /* ───────── Mouvement réduit ───────── */
@@ -491,7 +507,7 @@ footer a:hover { color: var(--earth); }
       </div>
 
       <ul class="dots" id="dots" aria-hidden="true"></ul>
-      <p class="dots-note" id="dots-note"></p>
+      <p class="dots-note" id="dots-note" data-today="Aujourd’hui, <b>{date}</b>."></p>
     </div>
   </section>
 
@@ -543,6 +559,7 @@ footer a:hover { color: var(--earth); }
         <a href="privacy/">Confidentialité</a>
         <a href="https://www.tiktok.com/@aube.app" rel="me noopener" target="_blank">TikTok</a>
         <a href="https://www.instagram.com/aube.app/" rel="me noopener" target="_blank">Instagram</a>
+        <!--LANGS--><nav class="langs" aria-label="Langues"><a href="./" hreflang="fr" lang="fr" aria-current="page">Français</a><a href="en/" hreflang="en" lang="en">English</a><a href="es/" hreflang="es" lang="es">Español</a><a href="pt/" hreflang="pt-BR" lang="pt-BR">Português</a><a href="de/" hreflang="de" lang="de">Deutsch</a><a href="it/" hreflang="it" lang="it">Italiano</a><a href="ja/" hreflang="ja" lang="ja">日本語</a><a href="ko/" hreflang="ko" lang="ko">한국어</a><a href="zh/" hreflang="zh-Hans" lang="zh-Hans">中文</a><a href="ru/" hreflang="ru" lang="ru">Русский</a></nav><!--/LANGS-->
       </footer>
     </div>
   </section>
@@ -568,7 +585,14 @@ footer a:hover { color: var(--earth); }
 
   // Le verset, mot à mot
   var quote = verse.querySelector('blockquote');
-  var words = quote.textContent.replace(/ ([:!?])/g, ' $1').split(' ');
+  var cjk = /^(ja|zh)/.test(root.lang);
+  // Japonais et chinois : un caractère à la fois, la ponctuation collée à son voisin (jamais en début de ligne).
+  var words = cjk ? Array.from(quote.textContent).reduce(function (out, ch) {
+    var last = out[out.length - 1];
+    if (last && (/^[。、，．・：；！？」』）】〕]$/.test(ch) || /[「『（【〔]$/.test(last))) out[out.length - 1] = last + ch;
+    else out.push(ch);
+    return out;
+  }, []) : quote.textContent.replace(/ ([:!?])/g, ' $1').split(' ');
   quote.setAttribute('aria-label', quote.textContent);
   quote.textContent = '';
   var spans = words.map(function (word, i) {
@@ -577,7 +601,7 @@ footer a:hover { color: var(--earth); }
     span.setAttribute('aria-hidden', 'true');
     span.textContent = word;
     quote.appendChild(span);
-    if (i < words.length - 1) quote.appendChild(document.createTextNode(' '));
+    if (!cjk && i < words.length - 1) quote.appendChild(document.createTextNode(' '));
     return span;
   });
 
@@ -659,8 +683,9 @@ footer a:hover { color: var(--earth); }
     if (d === today) li.className = 'today';
     dots.appendChild(li);
   }
-  document.getElementById('dots-note').innerHTML = 'Aujourd’hui, <b>' +
-    now.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }) + '</b>.';
+  var note = document.getElementById('dots-note');
+  note.innerHTML = note.dataset.today.replace('{date}',
+    now.toLocaleDateString(root.lang, { weekday: 'long', day: 'numeric', month: 'long' }));
 
   // Apparitions à l'entrée dans l'écran
   var watched = [].slice.call(document.querySelectorAll('.reveal, #dots, #halo'));
