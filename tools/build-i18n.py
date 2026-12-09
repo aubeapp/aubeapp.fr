@@ -551,11 +551,11 @@ def home(src, d, lang, og_locale):
     t, fr = HOME[lang], FR_HOME
     s = src
     s = swap(s, '<html lang="fr">', f'<html lang="{lang}">')
-    s = swap(s, '<title>Aube : Verset du jour, un verset de la Bible chaque matin | App iPhone gratuite</title>', f"<title>{esc(t['title'])}</title>")
+    s = swap(s, '<title>Aube : Bible &amp; Verset du jour, un verset chaque matin | App iPhone gratuite</title>', f"<title>{esc(t['title'])}</title>")
     s = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{html.escape(t["desc"])}">', s, count=1)
     s = swap(s, '<link rel="canonical" href="https://aubeapp.fr/">', f'<link rel="canonical" href="{page_url(d)}">')
     s = swap(s, '<meta property="og:locale" content="fr_FR">', f'<meta property="og:locale" content="{og_locale}">')
-    s = swap(s, '<meta property="og:title" content="Aube : Verset du jour">', f'<meta property="og:title" content="{html.escape(t["og_title"])}">')
+    s = swap(s, '<meta property="og:title" content="Aube : Bible &amp; Verset du jour">', f'<meta property="og:title" content="{html.escape(t["og_title"])}">')
     s = re.sub(r'<meta property="og:description" content="[^"]*">', f'<meta property="og:description" content="{html.escape(t["og_desc"])}">', s, count=1)
     s = swap(s, '<meta property="og:url" content="https://aubeapp.fr/">', f'<meta property="og:url" content="{page_url(d)}">')
     ld = {"@context": "https://schema.org", "@type": "MobileApplication", "name": t["og_title"], "operatingSystem": "iOS",
