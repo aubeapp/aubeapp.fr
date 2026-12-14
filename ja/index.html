@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Aube - 今日の聖句｜毎朝ひとつ、聖書のことば｜無料iPhoneアプリ</title>
-<meta name="description" content="Aubeは、毎朝あなたが選んだ時間に聖書の一節を届ける無料のiPhoneアプリです。神のみことばで一日を始めましょう。アカウント不要、広告なし。">
+<title>Aube - 今日の聖句｜カトリックの祈りと聖書｜無料iPhoneアプリ</title>
+<meta name="description" content="Aubeは無料のiPhoneアプリです。毎日ひとつの聖句、カトリックの祈り、そして聖書。アカウント不要、広告なし、オフラインで使えます。">
 <link rel="canonical" href="https://aubeapp.fr/ja/">
 <!--HREFLANG-->
 <link rel="alternate" hreflang="fr" href="https://aubeapp.fr/">
@@ -24,692 +24,398 @@
 <meta property="og:locale" content="ja_JP">
 <meta property="og:site_name" content="Aube">
 <meta property="og:title" content="Aube - 今日の聖句">
-<meta property="og:description" content="毎朝ひとつ、聖書のことば。無料、アカウント不要、広告なし。">
+<meta property="og:description" content="一日わずか数分で、心に平安を。聖句と祈りと聖書を、無料で。">
 <meta property="og:url" content="https://aubeapp.fr/ja/">
-<meta property="og:image" content="https://aubeapp.fr/assets/og-aube.jpg">
+<meta property="og:image" content="https://aubeapp.fr/assets/og-aube-2-ja.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","name":"Aube - 今日の聖句","operatingSystem":"iOS","applicationCategory":"LifestyleApplication","inLanguage":"ja","url":"https://aubeapp.fr/ja/","downloadUrl":"https://apps.apple.com/app/id6824431832?ct=site-ja","image":"https://aubeapp.fr/assets/icon-180.png","description":"毎朝ひとつ、聖書のことば。無料、アカウント不要、広告なし。","offers":{"@type":"Offer","price":"0"}}</script>
-<meta name="theme-color" content="#14132B">
+<meta name="theme-color" content="#0A0F1E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","name":"Aube - 今日の聖句","operatingSystem":"iOS","applicationCategory":"LifestyleApplication","inLanguage":"ja","url":"https://aubeapp.fr/ja/","downloadUrl":"https://apps.apple.com/app/id6824431832?ct=site-ja","image":"https://aubeapp.fr/assets/icon-180.png","description":"毎日ひとつの聖句、カトリックの祈り、そして聖書。無料、アカウント不要、広告なし。","offers":{"@type":"Offer","price":"0"}}</script>
 <link rel="icon" href="../assets/icon-180.png">
 <link rel="apple-touch-icon" href="../assets/icon-180.png">
 <link rel="preload" href="../assets/fonts/CormorantGaramond.ttf" as="font" type="font/ttf" crossorigin>
 <style>
-@font-face {
-  font-family: "Cormorant Garamond";
-  src: url("../assets/fonts/CormorantGaramond.ttf") format("truetype");
-  font-weight: 300 700;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Karla";
-  src: url("../assets/fonts/Karla.ttf") format("truetype");
-  font-weight: 200 800;
-  font-display: swap;
-}
+@font-face { font-family: "Cormorant Garamond"; src: url("../assets/fonts/CormorantGaramond.ttf") format("truetype"); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: "Karla"; src: url("../assets/fonts/Karla.ttf") format("truetype"); font-weight: 200 800; font-display: swap; }
 
+/* Les teintes de l'app (App/Theme.swift, section « Ciel vivant » de DESIGN.md). */
 :root {
+  --veil: 10, 15, 30;      /* skyVeil */
+  --night: #0A0F1E;
+  --light: #F5EEE6;        /* ink, la nuit */
   --paper: #FBF6EE;
-  --peach: #F3D9C8;
-  --dawn-rose: #E9B7A1;
-  --earth: #9A4A30;
   --ink: #2B2420;
-  --ink-soft: #6E5A50;
-  --line: #D9C6B4;
-  --night: #14132B;
+  --earth: #9A4A30;
+  --ember: #F2A27C;
 
   --serif: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
   --sans: "Karla", ui-rounded, system-ui, sans-serif;
-  --calm: cubic-bezier(.22, .61, .2, 1);
-
-  /* État par défaut : plein jour (sans JavaScript, la page reste lisible). */
-  --fg: var(--ink);
-  --fg-soft: var(--ink-soft);
-  --o-night: 0;
-  --o-rose: 0;
-  --sun-y: 0;
-  --hill-1: #F0CDB9;
-  --hill-2: #F6E2D4;
-  --hill-3: var(--paper);
+  --title: clamp(2.5rem, 1.45rem + 6.2vw, 6.75rem);   /* une seule taille pour tous les titres */
+  --gap: clamp(1.4rem, 5vw, 5rem);
 }
-
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { background: var(--night); -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font-family: var(--sans);
-  font-size: 1.125rem;
-  line-height: 1.6;
+  color: var(--light);
+  font: 500 1.1875rem/1.55 var(--sans);
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
-img { display: block; max-width: 100%; }
-h1, h2, h3, p, blockquote, figure { margin: 0; }
+h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
+img, canvas, svg { display: block; }
 a { color: inherit; }
-:focus-visible { outline: 2px solid var(--earth); outline-offset: 4px; border-radius: 4px; }
+:focus-visible { outline: 3px solid var(--light); outline-offset: 4px; border-radius: 6px; }
 
-/* ───────── Le lever du jour ───────── */
+/* Le ciel : fixe derrière la page. Le dégradé ne sert que si le navigateur ne sait pas dessiner le ciel. */
+#sky, .shade { position: fixed; left: 0; top: 0; width: 100vw; height: 100vh; height: 100lvh; }
+#sky { z-index: -2; background: linear-gradient(#5A4560, #B97B5E 34%, #DDA066 40%, #6A4638 46%, #221B2A 72%, var(--night)); }
+.shade {
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(to top, rgba(var(--veil), .82), rgba(var(--veil), .34) 42%, rgba(var(--veil), 0) 62%),
+    rgba(var(--veil), var(--dim, 0));
+}
+/* Écran large : seul le côté du texte s'assombrit, le soleil garde sa lumière. */
+@media (min-width: 56rem) {
+  .shade {
+    background:
+      linear-gradient(to top, rgba(var(--veil), .82), rgba(var(--veil), .34) 42%, rgba(var(--veil), 0) 62%),
+      linear-gradient(to right, rgba(var(--veil), calc(var(--dim, 0) * 1.5)), rgba(var(--veil), 0) 62%);
+  }
+}
 
-.dawn { height: 340vh; position: relative; }
-.stage {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  height: 100svh;
-  overflow: hidden;
-  color: var(--fg);
-  background: linear-gradient(var(--peach), var(--paper) 62%);
-}
-.sky { position: absolute; inset: 0; pointer-events: none; }
-.sky-rose {
-  background: linear-gradient(#3B3462 0%, #8A5A80 34%, #D98C7E 58%, #F4B98F 72%, #F9D9B4 84%);
-  opacity: var(--o-rose);
-}
-.sky-night {
-  background: linear-gradient(#0F0E24 0%, #1B1A38 45%, #332A4E 72%, #4B3557 88%);
-  opacity: var(--o-night);
-}
-.stars { position: absolute; inset: 0 0 30% 0; opacity: var(--o-night); pointer-events: none; }
-.stars i {
+.top {
   position: absolute;
-  width: 2px; height: 2px;
-  border-radius: 50%;
-  background: #FFF6E6;
-  animation: twinkle 5s ease-in-out infinite;
-}
-@keyframes twinkle { 0%, 100% { opacity: .25; } 50% { opacity: .95; } }
-
-.horizon { position: absolute; left: 0; right: 0; top: 74%; height: 0; }
-.sun {
-  position: absolute;
-  left: 50%;
-  width: 30vmin; height: 30vmin;
-  margin: -15vmin 0 0 -15vmin;
-  border-radius: 50%;
-  background: radial-gradient(circle at 50% 42%, #FFF3D6 0%, #FFD9A3 46%, #F5AE7C 100%);
-  box-shadow:
-    0 0 6vmin 1vmin rgba(255, 221, 170, .75),
-    0 0 22vmin 8vmin rgba(248, 176, 128, .45),
-    0 0 60vmin 26vmin rgba(240, 150, 120, .22);
-  transform: translate3d(0, calc(var(--sun-y) * 1vmin), 0);
-  will-change: transform;
-}
-.hills {
-  position: absolute;
-  left: 0; right: 0; bottom: 0;
-  width: 100%; height: 34%;
-  display: block;
-}
-.hills .h1 { fill: var(--hill-1); }
-.hills .h2 { fill: var(--hill-2); }
-.hills .h3 { fill: var(--hill-3); }
-
-.topbar {
-  position: absolute;
-  top: 0; left: 0; right: 0;
+  inset: 0 0 auto;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1.5rem clamp(1.25rem, 4vw, 3rem);
-  z-index: 3;
+  padding: max(1.25rem, env(safe-area-inset-top)) var(--gap) 1rem;
 }
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: .5rem;
-  font-family: var(--serif);
-  font-weight: 600;
-  font-size: 1.5rem;
-  line-height: 1;
-  text-decoration: none;
-}
-.brand svg { width: 1.6rem; height: 1.6rem; }
-.topbar .quiet {
-  font-size: .95rem;
-  text-decoration: none;
-  color: var(--fg-soft);
-}
-.topbar .quiet:hover { color: var(--fg); }
+.top a { text-decoration: none; font-weight: 600; padding-block: .6rem; text-shadow: 0 1px 14px rgba(var(--veil), .5); }
+.top .brand { font: 600 2rem/1 var(--serif); }
 
-.mark { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-
-.scene {
-  position: absolute;
-  left: 0; right: 0;
-  top: 0; height: 66%;
-  display: grid;
-  place-items: center;
-  padding: 5rem clamp(1.25rem, 6vw, 4rem) 0;
-  text-align: center;
-  z-index: 2;
-}
-.scene > * { grid-area: 1 / 1; }
-
-.title { opacity: var(--o-title, 1); transform: translate3d(0, calc((1 - var(--o-title, 1)) * -24px), 0); }
-.title .big-mark {
-  width: clamp(3.5rem, 9vmin, 5.5rem);
-  height: auto;
-  margin: 0 auto .75rem;
-  display: block;
-  color: var(--dawn-rose);
-}
-.title .big-mark path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 2.2s var(--calm) .3s forwards; }
-.title .big-mark path:nth-child(2) { animation-delay: 1.2s; animation-duration: 1.6s; }
-.title .big-mark path:nth-child(n+3) { animation-delay: 2.2s; animation-duration: .7s; }
-@keyframes draw { to { stroke-dashoffset: 0; } }
-.title h1 {
-  font-family: var(--serif);
-  font-weight: 500;
-  font-size: clamp(5rem, 19vmin, 12rem);
-  line-height: .95;
-  letter-spacing: -.02em;
-  animation: rise 2.4s var(--calm) .5s both;
-}
-.title p {
-  margin-top: 1rem;
-  font-size: clamp(1.05rem, 2.4vmin, 1.35rem);
-  color: var(--fg-soft);
-  animation: rise 2.4s var(--calm) 1.3s both;
-}
-@keyframes rise { from { opacity: 0; transform: translateY(18px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
-
-.verse { max-width: 21ch; font-size: clamp(2.2rem, 7.4vmin, 5rem); }
-.verse blockquote {
-  font-family: var(--serif);
-  font-weight: 500;
-  line-height: 1.12;
-  letter-spacing: -.01em;
+h1, h2 {
+  font: 600 var(--title)/.94 var(--serif);
+  letter-spacing: -.022em;
   text-wrap: balance;
+  text-shadow: 0 2px 40px rgba(var(--veil), .45);
 }
-.verse .w { display: inline-block; will-change: opacity, transform; }
-.verse figcaption {
-  margin-top: 1.4rem;
-  font-family: var(--sans);
-  font-size: .875rem;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  color: var(--fg-soft);
-  opacity: var(--o-ref, 1);
-}
+.lede { max-width: 33rem; margin-top: 1.6rem; text-shadow: 0 1px 14px rgba(var(--veil), .6); }
 
-.hint {
-  position: absolute;
-  left: 0; right: 0; bottom: 2.25rem;
-  z-index: 3;
-  text-align: center;
-  font-size: .95rem;
-  color: var(--fg-soft);
-  opacity: var(--o-hint, 0);
-  pointer-events: none;
-}
-.hint::after {
-  content: "";
-  display: block;
-  width: 1px; height: 2.5rem;
-  margin: .75rem auto 0;
-  background: currentColor;
-  transform-origin: top;
-  animation: drip 2.8s var(--calm) infinite;
-}
-@keyframes drip { 0% { transform: scaleY(0); opacity: 0; } 40% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
+section { padding: clamp(6rem, 16vh, 11rem) var(--gap); }
+.two { display: grid; gap: 3.5rem var(--gap); align-items: center; min-height: 100vh; min-height: 100svh; }
+@media (max-width: 55.99rem) { .two { padding-top: 36vh; padding-top: 36svh; } }
+@media (min-width: 56rem) { .two { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); } }
 
-/* ───────── Le jour ───────── */
-
-.wrap { width: min(100% - 2.5rem, 68rem); margin-inline: auto; }
-.day section { padding-block: clamp(5rem, 14vh, 10rem); }
-.day h2 {
-  font-family: var(--serif);
-  font-weight: 500;
-  font-size: clamp(2.4rem, 5.4vw, 4.25rem);
-  line-height: 1.04;
-  letter-spacing: -.015em;
-  text-wrap: balance;
-}
-.day p.lede { margin-top: 1.5rem; max-width: 34rem; color: var(--ink-soft); font-size: 1.2rem; }
-
-.reveal { opacity: 0; transform: translateY(22px); transition: opacity 1.4s var(--calm), transform 1.4s var(--calm); }
-.reveal.in { opacity: 1; transform: none; }
-
-/* Le matin */
-.morning .wrap { display: grid; gap: 3rem clamp(2rem, 7vw, 6rem); align-items: center; }
-@media (min-width: 52rem) { .morning .wrap { grid-template-columns: 1fr auto; } }
-.clock {
-  font-family: var(--serif);
-  font-weight: 500;
-  font-size: clamp(4.5rem, 12vw, 9rem);
-  line-height: 1;
-  color: var(--earth);
-  font-variant-numeric: lining-nums tabular-nums;
-  margin-bottom: 1.5rem;
-}
-.phone {
-  width: min(19rem, 74vw);
-  margin-inline: auto;
-  padding: .6rem;
-  border-radius: 3.1rem;
-  background: var(--ink);
-  box-shadow: 0 2.5rem 5rem -1.5rem rgba(154, 74, 48, .38), 0 .5rem 1.25rem rgba(43, 36, 32, .12);
-  will-change: transform;
-}
-.phone img { border-radius: 2.5rem; width: 100%; height: auto; }
-
-/* L'année */
-.year { text-align: center; }
-.year h2, .year p.lede { margin-inline: auto; }
-.rotor { position: relative; min-height: 13rem; margin: 3.5rem auto 0; max-width: 46rem; display: grid; place-items: center; }
-.rotor figure { grid-area: 1 / 1; opacity: 0; transition: opacity 2s var(--calm), transform 2s var(--calm); transform: translateY(10px); }
-.rotor figure.on { opacity: 1; transform: none; }
-.rotor blockquote { font-family: var(--serif); font-weight: 500; font-size: clamp(1.6rem, 3.6vw, 2.5rem); line-height: 1.2; text-wrap: balance; }
-.rotor figcaption { margin-top: 1rem; font-size: .875rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
-.dots {
-  margin: 3.5rem auto 0;
-  max-width: 44rem;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: .5rem;
-  list-style: none;
-  padding: 0;
-}
-.dots li {
-  width: .5rem; height: .5rem;
-  border-radius: 50%;
-  background: var(--line);
-  opacity: 0;
-  transform: scale(.2);
-  transition: opacity .9s var(--calm), transform .9s var(--calm), background-color .9s;
-  transition-delay: calc(var(--i) * 5ms);
-}
-.dots.in li { opacity: 1; transform: none; }
-.dots li.past { background: var(--dawn-rose); }
-.dots li.today { background: var(--earth); box-shadow: 0 0 0 .3rem rgba(154, 74, 48, .16); }
-.dots-note { margin-top: 1.5rem; color: var(--ink-soft); font-size: 1rem; }
-.dots-note b { color: var(--earth); font-weight: 600; }
-
-/* Garder et partager */
-.keep .wrap { display: grid; gap: 3.5rem clamp(2rem, 7vw, 6rem); align-items: center; }
-@media (min-width: 52rem) { .keep .wrap { grid-template-columns: auto 1fr; } .keep .cards { order: -1; } }
-.cards { position: relative; width: min(24rem, 86vw); height: 27rem; margin-inline: auto; }
-.share-card {
-  position: absolute;
-  right: 0; top: 0;
-  width: 72%;
-  aspect-ratio: 1080 / 1350;
-  padding: 8% 8% 7%;
-  border-radius: 1.1rem;
-  background: linear-gradient(var(--peach), var(--paper) 55%);
-  box-shadow: 0 2rem 4rem -1.5rem rgba(154, 74, 48, .4), 0 .25rem .75rem rgba(43, 36, 32, .08);
+/* L'ouverture : le soleil se lève, le titre reste sur la mer, comme dans l'app. */
+.open {
+  min-height: 100vh; min-height: 100svh;
   display: flex;
   flex-direction: column;
-  transform: rotate(3deg);
-  will-change: transform;
+  justify-content: flex-end;
+  padding-bottom: clamp(2.5rem, 8vh, 5.5rem);
 }
-.share-card svg { width: 2rem; height: 2rem; color: var(--earth); margin-top: auto; }
-.share-card blockquote { font-family: var(--serif); font-weight: 500; font-size: 1.45rem; line-height: 1.18; margin-top: .75rem; }
-.share-card .ref { margin-top: .75rem; font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
-.share-card .name { margin-top: auto; font-family: var(--serif); font-weight: 600; font-size: 1.2rem; }
-.fav-list {
-  position: absolute;
-  left: 0; bottom: 0;
-  width: 66%;
-  padding: 1rem 1.1rem .4rem;
-  border-radius: 1.1rem;
-  background: var(--paper);
-  border: 1px solid var(--line);
-  box-shadow: 0 1.5rem 3rem -1.25rem rgba(43, 36, 32, .28);
-  transform: rotate(-4deg);
-  will-change: transform;
-}
-.fav-list h3 { font-family: var(--serif); font-weight: 600; font-size: 1.15rem; text-align: center; padding-bottom: .7rem; border-bottom: 1px solid var(--line); }
-.fav-list div { padding: .7rem 0; border-bottom: 1px solid var(--line); }
-.fav-list div:last-child { border-bottom: 0; }
-.fav-list q { display: block; quotes: none; font-family: var(--serif); font-weight: 500; font-size: 1.02rem; line-height: 1.2; }
-.fav-list span { display: block; margin-top: .2rem; font-size: .75rem; font-weight: 600; color: var(--earth); }
+.open h1 > span { display: block; }
+.open .w { display: inline-block; animation: word 1.1s cubic-bezier(.22, .61, .2, 1) both; animation-delay: calc(.2s + var(--n) * 90ms); }
+@keyframes word { from { opacity: 0; filter: blur(9px); transform: translateY(14px); } }
 
-/* Rien d'autre */
-.plain h2 { max-width: 14ch; }
-.plain dl { margin: 3.5rem 0 0; display: grid; gap: 0; border-top: 1px solid var(--line); }
-.plain dl > div { display: grid; gap: .25rem 2rem; padding: 1.6rem 0; border-bottom: 1px solid var(--line); }
-@media (min-width: 44rem) { .plain dl > div { grid-template-columns: 20rem 1fr; align-items: baseline; } }
-.plain dt { font-family: var(--serif); font-weight: 500; font-size: clamp(1.6rem, 3vw, 2.1rem); line-height: 1.15; }
-.plain dd { margin: 0; color: var(--ink-soft); max-width: 34rem; }
-
-/* À demain */
-.tomorrow { text-align: center; background: linear-gradient(var(--paper), var(--peach)); }
-.day section.tomorrow { padding-bottom: 3rem; }
-.halo { position: relative; width: 9rem; height: 9rem; margin: 0 auto 2rem; display: grid; place-items: center; }
-.halo::before {
-  content: "";
-  position: absolute; inset: -40%;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(233, 183, 161, .75), rgba(233, 183, 161, 0) 68%);
-  animation: breathe 7s ease-in-out infinite;
-}
-@keyframes breathe { 0%, 100% { transform: scale(.82); opacity: .55; } 50% { transform: scale(1.08); opacity: 1; } }
-.halo svg { position: relative; width: 6rem; height: 6rem; color: var(--earth); }
-.halo svg path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 2.4s var(--calm); }
-.halo.in svg path { stroke-dashoffset: 0; }
-.halo svg path:nth-child(2) { transition-delay: .9s; }
-.halo svg path:nth-child(n+3) { transition-delay: 1.9s; transition-duration: .8s; }
-.tomorrow h2 { font-size: clamp(3.2rem, 9vw, 7rem); }
-.tomorrow p.lede { margin-inline: auto; }
 .store {
   display: inline-flex;
   align-items: center;
-  gap: .7rem;
-  margin-top: 2.5rem;
-  padding: .95rem 1.75rem;
-  border-radius: 1rem;
-  background: var(--ink);
-  color: var(--paper);
-  font-weight: 600;
+  gap: .75rem;
+  min-height: 3.75rem;
+  margin-top: 2.2rem;
+  padding: .5rem clamp(1.1rem, 4.8vw, 2rem);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 700;
+  white-space: nowrap;
   text-decoration: none;
-  transition: transform .4s var(--calm), background-color .4s var(--calm);
+  transition: background-color .25s, color .25s;
 }
-.store svg { width: 1.25rem; height: 1.25rem; fill: currentColor; }
-.store:hover, .store:focus-visible { background: var(--earth); transform: translateY(-2px); }
-footer {
-  margin-top: clamp(4rem, 10vh, 7rem);
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: .5rem 2rem;
-  font-size: .95rem;
-  color: var(--ink-soft);
-}
-footer a { text-underline-offset: .2em; }
-.langs { flex-basis: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem 1.1rem; font-size: .9rem; }
-.langs a { text-decoration: none; }
-.langs a[aria-current] { color: var(--ink); font-weight: 600; }
-footer a:hover { color: var(--earth); }
+.store svg { width: 1.3rem; height: 1.3rem; margin-top: -.15rem; fill: currentColor; }
+.store:hover { background: var(--earth); color: var(--paper); }
 
-/* ───────── Mouvement réduit ───────── */
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
-  .dawn { height: auto; }
-  .stage { position: relative; height: auto; min-height: 100svh; }
-  .scene { position: relative; height: auto; padding-bottom: 42vh; display: block; }
-  .scene .verse { margin: 4rem auto 0; }
-  .title .big-mark path, .halo svg path { stroke-dashoffset: 0; }
-  .reveal, .dots li { opacity: 1; transform: none; }
-  .hint { display: none; }
+/* Le téléphone, avec un vrai écran de l'app. */
+.phone {
+  --w: min(21rem, 78vw);
+  position: relative;
+  width: var(--w);
+  margin-inline: auto;
+  padding: calc(var(--w) * .022);
+  border-radius: calc(var(--w) * .165);
+  background: #05060A;
+  box-shadow: 0 0 0 1px rgba(245, 238, 230, .28), 0 3rem 6rem -1rem rgba(var(--veil), .7);
 }
-:root { --serif: "Cormorant Garamond", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif; }
+.phone img { width: 100%; height: auto; border-radius: calc(var(--w) * .145); }
+.phone::after {
+  content: "";
+  position: absolute;
+  left: 50%; top: 3%;
+  width: 30%; height: 4.1%;
+  transform: translateX(-50%);
+  border-radius: 99px;
+  background: #000;
+}
+
+/* La Bible : une vraie page, sur papier. */
+.bible { align-items: start; }
+@media (min-width: 56rem) { .bible .say { position: sticky; top: 18vh; } }
+.sheet {
+  padding: clamp(2.2rem, 5vw, 4.25rem) clamp(1.6rem, 4.4vw, 4rem);
+  border-radius: 2.4rem;
+  background: var(--paper);
+  color: var(--ink);
+}
+.sheet h3 { font: 600 clamp(2.9rem, 5vw, 4.5rem)/1 var(--serif); letter-spacing: -.02em; font-variant-numeric: lining-nums; margin-bottom: 2rem; }
+.sheet p { font: 500 1.55rem/1.36 var(--serif); margin-top: 1rem; }
+.sheet .first { font-size: 2.05rem; font-weight: 600; line-height: 1.18; letter-spacing: -.01em; }
+.sheet sup { font: 700 .8rem/1 var(--sans); color: var(--earth); margin-right: .55rem; vertical-align: .62em; }
+.sheet small { display: block; margin-top: 2.4rem; font: 500 .95rem/1.45 var(--sans); color: #6E5A50; }
+
+/* Les moments : chacun a son ciel, comme dans l'app. */
+.moments { display: flex; flex-wrap: wrap; gap: .1rem 1.5rem; margin-top: 2.2rem; max-width: 40rem; }
+.moments button {
+  min-height: 2.9rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 600 clamp(1.9rem, 3vw, 2.5rem)/1.2 var(--serif);
+  text-shadow: 0 1px 18px rgba(var(--veil), .6);
+  cursor: pointer;
+  text-decoration: underline transparent 2px;
+  text-underline-offset: .18em;
+  transition: text-decoration-color .25s;
+}
+.moments button:hover { text-decoration-color: rgba(245, 238, 230, .5); }
+.moments button[aria-pressed=true] { text-decoration-color: var(--ember); }
+.answer { margin-top: 1.4rem; min-height: 1.6em; text-shadow: 0 1px 14px rgba(var(--veil), .6); }
+
+/* Gratuitement, pour toujours. */
+.free dl { margin-top: 3.5rem; border-top: 1px solid rgba(245, 238, 230, .3); }
+.free dl div { display: grid; gap: .1rem 2rem; padding: 1.35rem 0; border-bottom: 1px solid rgba(245, 238, 230, .3); }
+@media (min-width: 46rem) { .free dl div { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); align-items: baseline; } }
+.free dt { font: 600 clamp(2rem, 3.6vw, 2.9rem)/1.1 var(--serif); }
+
+footer { display: flex; flex-wrap: wrap; gap: .2rem 1.8rem; padding: 2rem var(--gap) max(2.5rem, env(safe-area-inset-bottom)); font-size: 1rem; }
+footer a { padding-block: .5rem; text-underline-offset: .22em; text-decoration-color: rgba(245, 238, 230, .45); }
+footer a:hover { text-decoration-color: currentColor; }
+.langs { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 0 1.3rem; }
+.langs a { text-decoration: none; }
+.langs a[aria-current] { text-decoration: underline; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+:root { --serif: "Cormorant Garamond", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif; --title: clamp(1.9rem, 1rem + 5vw, 5.4rem); }
+h1, h2 { line-height: 1.18; letter-spacing: 0; }
 </style>
 </head>
 <body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="shade" id="shade" aria-hidden="true"></div>
 
-<header class="dawn" id="dawn">
-  <div class="stage" id="stage">
-    <div class="sky sky-rose"></div>
-    <div class="sky sky-night"></div>
-    <div class="stars" id="stars" aria-hidden="true"></div>
+<nav class="top" aria-label="ナビゲーション">
+  <a class="brand" href="./" aria-label="Aube、ページの先頭へ">Aube</a>
+</nav>
 
-    <div class="horizon" aria-hidden="true"><div class="sun"></div></div>
-    <svg class="hills" viewBox="0 0 1440 340" preserveAspectRatio="none" aria-hidden="true">
-      <path class="h1" d="M0 120 C 180 60 330 70 520 104 S 860 150 1040 96 S 1320 40 1440 82 V340 H0 Z"/>
-      <path class="h2" d="M0 190 C 220 130 420 196 640 178 S 1010 120 1200 168 S 1380 196 1440 180 V340 H0 Z"/>
-      <path class="h3" d="M0 262 C 260 216 470 286 740 258 S 1180 222 1440 268 V340 H0 Z"/>
-    </svg>
-
-    <nav class="topbar" aria-label="ナビゲーション">
-      <a class="brand" href="#dawn" aria-label="Aube、ページの先頭へ">
-        <svg viewBox="0 0 64 64" class="mark" aria-hidden="true"><path d="M14 42a18 18 0 0 1 36 0"/><path d="M8 42h48"/><path d="M32 12v6"/><path d="M14 20l4 4"/><path d="M50 20l-4 4"/></svg>
-        Aube
-      </a>
-    </nav>
-
-    <div class="scene">
-      <div class="title">
-        <svg viewBox="0 0 64 52" class="mark big-mark" aria-hidden="true">
-          <path pathLength="1" d="M14 42a18 18 0 0 1 36 0"/><path pathLength="1" d="M8 42h48"/><path pathLength="1" d="M32 12v6"/><path pathLength="1" d="M14 20l4 4"/><path pathLength="1" d="M50 20l-4 4"/>
-        </svg>
-        <h1>Aube</h1>
-        <p>毎朝、ひとつの聖句。</p>
-      </div>
-
-      <figure class="verse" id="verse">
-        <blockquote>神は言われた。「光があれ。」すると、光があった。</blockquote>
-        <figcaption>創世記1:3</figcaption>
-      </figure>
-    </div>
-
-    <p class="hint">スクロールすると、夜が明けます</p>
-  </div>
-</header>
-
-<main class="day">
-
-  <section class="morning">
-    <div class="wrap">
-      <div class="reveal">
-        <p class="clock" aria-hidden="true">6:00</p>
-        <h2>一日が動き出す前に、聖句があなたを待っています。</h2>
-        <p class="lede">Aubeが届けるのは、一日にひとつの聖句だけ。朝早く開いて、読んで、一日が始まります。</p>
-      </div>
-      <div class="phone" data-drift="0.07">
-        <img src="../assets/ecran-2-verset-ja.jpg" width="720" height="1565" alt="Aubeの画面：今日の日付、大きな文字の聖句、そして共有と保存のボタン。" loading="lazy">
-      </div>
-    </div>
+<main>
+  <section class="open" data-scene="open">
+    <h1 id="title"><span>一日わずか数分で、</span> <span>心に平安を。</span></h1>
+    <p class="lede">毎日ひとつの聖句、道しるべとなる祈り、そして聖書。iPhoneで、無料で。</p>
+    <p><a class="store" href="https://apps.apple.com/app/id6824431832?ct=site-ja"><svg viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>App Storeからダウンロード</a></p>
   </section>
 
-  <section class="year">
-    <div class="wrap">
-      <h2 class="reveal">一年分の朝。</h2>
-      <p class="lede reveal">365の聖句を、一日にひとつ。選ぶ必要も、追いつく必要もありません。今日の一節だけです。</p>
-
-      <div class="rotor" id="rotor" aria-live="off">
-        <figure class="on"><blockquote>疲れ果て、重荷を負っている人はみな、私のもとに来なさい。私があなたがたを休ませよう。</blockquote><figcaption>マタイによる福音書11:28</figcaption></figure>
-        <figure><blockquote>私を強くしてくださるキリストによって、私はどんなことでもできます。</blockquote><figcaption>フィリピの信徒への手紙4:13</figcaption></figure>
-        <figure><blockquote>初めに、神は天と地を創造された。</blockquote><figcaption>創世記1:1</figcaption></figure>
-        <figure><blockquote>愛さない人は神を知りません。神は愛だからです。</blockquote><figcaption>ヨハネの手紙一4:8</figcaption></figure>
-      </div>
-
-      <ul class="dots" id="dots" aria-hidden="true"></ul>
-      <p class="dots-note" id="dots-note" data-today="今日は&lt;b&gt;{date}&lt;/b&gt;です。"></p>
+  <section class="two" data-scene="verse">
+    <div>
+      <h2>毎日ひとつの<br>聖句</h2>
+      <p class="lede">朝6:00に、またはお好きな時刻に届きます。大きな祝日には、その祝日の聖句をお届けします。</p>
+      <p class="lede">ウィジェットを追加すると、ホーム画面とロック画面で一日中目にすることができます。</p>
     </div>
+    <div class="phone"><img src="../assets/app-verset-ja.jpg" width="800" height="1739" loading="lazy" alt="Aubeの「今日」タブ：海に昇る朝日と、大きな文字の今日の聖句。"></div>
   </section>
 
-  <section class="keep">
-    <div class="wrap">
-      <div class="reveal">
-        <h2>心に響いた聖句は保存して、大切な人に贈りましょう。</h2>
-        <p class="lede">ワンタップでお気に入りに保存。もうワンタップで、すぐに送れる画像として共有できます。</p>
-      </div>
-      <div class="cards" aria-hidden="true">
-        <div class="share-card" data-drift="0.1">
-          <svg viewBox="0 0 64 52" class="mark"><path d="M14 42a18 18 0 0 1 36 0"/><path d="M8 42h48"/><path d="M32 12v6"/><path d="M14 20l4 4"/><path d="M50 20l-4 4"/></svg>
-          <blockquote>神は言われた。「光があれ。」すると、光があった。</blockquote>
-          <p class="ref">創世記1:3</p>
-          <p class="name">Aube</p>
-        </div>
-        <div class="fav-list" data-drift="-0.06">
-          <h3>お気に入り</h3>
-          <div><q>私を強くしてくださるキリストによって、私はどんなことでもできます。</q><span>フィリピの信徒への手紙4:13</span></div>
-          <div><q>イエスは涙を流された。</q><span>ヨハネによる福音書11:35</span></div>
-        </div>
-      </div>
+  <section class="two bible" data-scene="bible">
+    <div class="say">
+      <h2>毎日、<br>聖書を。</h2>
+      <p class="lede">文語訳聖書の66書を、オフラインでも。漢字には読みがな付き。大きな文字、5段階の文字サイズ。</p>
+      <p class="lede">前回読んだところから続けられます。</p>
     </div>
+    <article class="sheet">
+        <h3>詩編 23</h3>
+        <p class="first">ダビデのうた<br>ヱホバは<ruby>我<rt>わ</rt></ruby>が<ruby>牧者<rt>ぼくしゃ</rt></ruby>なり われ<ruby>乏<rt>とぼ</rt></ruby>しきことあらじ</p>
+        <p><sup>2</sup>ヱホバは<ruby>我<rt>われ</rt></ruby>をみどりの<ruby>野<rt>の</rt></ruby>にふさせ いこひの<ruby>水濱<rt>みぎは</rt></ruby>にともなひたまふ</p>
+        <p><sup>3</sup>ヱホバはわが<ruby>霊魂<rt>たましひ</rt></ruby>をいかし<ruby>名<rt>みな</rt></ruby>のゆゑをもて<ruby>我<rt>われ</rt></ruby>をただしき<ruby>路<rt>みち</rt></ruby>にみちびき<ruby>給<rt>たま</rt></ruby>ふ</p>
+        <p><sup>4</sup>たとひわれ<ruby>死<rt>し</rt></ruby>のかげの<ruby>谷<rt>たに</rt></ruby>をあゆむとも<ruby>禍害<rt>わざはひ</rt></ruby>をおそれじ なんぢ<ruby>我<rt>われ</rt></ruby>とともに<ruby>在<rt>いま</rt></ruby>せばなり なんぢの<ruby>笞<rt>しもと</rt></ruby>なんぢの<ruby>杖<rt>つゑ</rt></ruby>われを<ruby>慰<rt>なぐさ</rt></ruby>む</p>
+        <p><sup>5</sup>なんぢわが<ruby>仇<rt>あた</rt></ruby>のまへに<ruby>我<rt>わ</rt></ruby>がために<ruby>筵<rt>えん</rt></ruby>をまうけ わが<ruby>首<rt>かうべ</rt></ruby>にあぶらをそそぎたまふ わが<ruby>酒杯<rt>さかづき</rt></ruby>はあふるるなり</p>
+        <p><sup>6</sup>わが<ruby>世<rt>よ</rt></ruby>にあらん<ruby>限<rt>かぎ</rt></ruby>りはかならず<ruby>恩惠<rt>めぐみ</rt></ruby>と<ruby>憐憫<rt>あはれみ</rt></ruby>とわれにそひきたらん <ruby>我<rt>われ</rt></ruby>はとこしへにヱホバの<ruby>宮<rt>みや</rt></ruby>にすまん</p>
+        <small>文語訳聖書（旧約 明治元訳 1887年、新約 大正改訳 1917年）。</small>
+    </article>
   </section>
 
-  <section class="plain">
-    <div class="wrap">
-      <h2 class="reveal">聖句のほかには、何もありません。</h2>
-      <dl class="reveal">
-        <div><dt>アカウント不要</dt><dd>アプリを開けば、すぐに使えます。登録もパスワードも要りません。</dd></div>
-        <div><dt>データ収集なし</dt><dd>Aubeはインターネットに接続しません。お気に入りはあなたのiPhoneの中だけに残ります。</dd></div>
-        <div><dt>無料</dt><dd>広告もアプリ内課金もありません。</dd></div>
-      </dl>
-    </div>
-  </section>
-
-  <section class="tomorrow">
-    <div class="wrap">
-      <div class="halo" id="halo" aria-hidden="true">
-        <svg viewBox="0 0 64 52" class="mark"><path pathLength="1" d="M14 42a18 18 0 0 1 36 0"/><path pathLength="1" d="M8 42h48"/><path pathLength="1" d="M32 12v6"/><path pathLength="1" d="M14 20l4 4"/><path pathLength="1" d="M50 20l-4 4"/></svg>
+  <section class="two" data-scene="prayers" id="prieres">
+    <div>
+      <h2>祈りが、<br>道しるべ。</h2>
+      <p class="lede">カトリックの祈りと詩編、あわせて7つ。主祷文と天使祝詞は音声で聴くことができ、声に合わせて一行ずつ明るくなります。</p>
+      <div class="moments" id="moments">
+        <button type="button" aria-pressed="false" data-sky="[-0.5,0.55,0.03,1,0.4,-0.1,0]" data-prayer="詩編4">眠り</button>
+        <button type="button" aria-pressed="false" data-sky="[0.09,0.95,1,0,0.48,-0.12,0.1]" data-prayer="御心の扉をたたきます">苦しみ</button>
+        <button type="button" aria-pressed="false" data-sky="[0.12,0.3,0.02,0,0.5,-0.08,0.35]" data-prayer="あなたにより頼みます">不安</button>
+        <button type="button" aria-pressed="false" data-sky="[0.2,0.42,0.2,0,0.4,-0.05,0]" data-prayer="詩編103">感謝</button>
+        <button type="button" aria-pressed="false" data-sky="[0.06,0.35,0.02,0,0.48,0,0.1]" data-prayer="世界に平和を">平和</button>
       </div>
-      <h2 class="reveal">また明日の朝に。</h2>
-      <p class="lede reveal">AubeはiPhoneで無料でご利用いただけます。</p>
-      <p class="reveal"><a class="store" href="https://apps.apple.com/app/id6824431832?ct=site-ja"><svg viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>App Storeからダウンロード</a></p>
-      <footer>
-        <span>Aube</span>
-        <a href="mailto:contact@aubeapp.fr">contact@aubeapp.fr</a>
-        <a href="privacy/">プライバシー</a>
-        <a href="https://www.tiktok.com/@aube.app" rel="me noopener" target="_blank">TikTok</a>
-        <a href="https://www.instagram.com/aube.app/" rel="me noopener" target="_blank">Instagram</a>
-        <!--LANGS--><nav class="langs" aria-label="言語"><a href="../" hreflang="fr" lang="fr">Français</a><a href="../en/" hreflang="en" lang="en">English</a><a href="../es/" hreflang="es" lang="es">Español</a><a href="../pt/" hreflang="pt-BR" lang="pt-BR">Português</a><a href="../de/" hreflang="de" lang="de">Deutsch</a><a href="../it/" hreflang="it" lang="it">Italiano</a><a href="../ja/" hreflang="ja" lang="ja" aria-current="page">日本語</a><a href="../ko/" hreflang="ko" lang="ko">한국어</a><a href="../zh/" hreflang="zh-Hans" lang="zh-Hans">中文</a><a href="../ru/" hreflang="ru" lang="ru">Русский</a></nav><!--/LANGS-->
-      </footer>
+      <p class="answer" id="answer" aria-live="polite" data-in="Aubeでは：">言葉に触れてみてください。祈りごとに、空が変わります。</p>
     </div>
+    <div class="phone"><img src="../assets/app-prieres-ja.jpg" width="800" height="1739" loading="lazy" alt="Aubeの「祈り」タブ：音声で聴ける主祷文と、その時々の祈り。"></div>
   </section>
 
+  <section class="two" data-scene="night">
+    <div>
+      <h2>夜は、<br>静けさの中で。</h2>
+      <p class="lede">心に響いた聖句を残して、夜に読み返せます。大切な人に、美しい画像にして送ることもできます。</p>
+    </div>
+    <div class="phone"><img src="../assets/app-moi-ja.jpg" width="800" height="1739" loading="lazy" alt="Aubeの「マイページ」タブ：月の下に、お気に入りの聖句、聖句の時刻、言語。"></div>
+  </section>
+
+  <section class="free" data-scene="free">
+    <h2>聖書を、<br>無料で読む。<br>ずっと。</h2>
+    <dl>
+      <div><dt>サブスクなし</dt><dd>アプリ内での購入はありません。</dd></div>
+      <div><dt>広告なし</dt><dd>トラッキングもありません。Aubeはデータを一切収集しません。</dd></div>
+      <div><dt>アカウント不要</dt><dd>アプリを開けば、すぐに使えます。登録もパスワードも要りません。</dd></div>
+      <div><dt>オフラインで使える</dt><dd>聖句も祈りも聖書も、アプリの中にあります。お気に入りはあなたのiPhoneの中だけに残ります。</dd></div>
+    </dl>
+    <p><a class="store" href="https://apps.apple.com/app/id6824431832?ct=site-ja"><svg viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>App Storeからダウンロード</a></p>
+  </section>
 </main>
 
+<footer>
+  <a href="mailto:contact@aubeapp.fr">contact@aubeapp.fr</a>
+  <a href="privacy/">プライバシー</a>
+  <a href="https://www.tiktok.com/@aube.app" rel="me noopener" target="_blank">TikTok</a>
+  <a href="https://www.instagram.com/aube.app/" rel="me noopener" target="_blank">Instagram</a>
+  <!--LANGS--><nav class="langs" aria-label="言語"><a href="../" hreflang="fr" lang="fr">Français</a><a href="../en/" hreflang="en" lang="en">English</a><a href="../es/" hreflang="es" lang="es">Español</a><a href="../pt/" hreflang="pt-BR" lang="pt-BR">Português</a><a href="../de/" hreflang="de" lang="de">Deutsch</a><a href="../it/" hreflang="it" lang="it">Italiano</a><a href="../ja/" hreflang="ja" lang="ja" aria-current="page">日本語</a><a href="../ko/" hreflang="ko" lang="ko">한국어</a><a href="../zh/" hreflang="zh-Hans" lang="zh-Hans">中文</a><a href="../ru/" hreflang="ru" lang="ru">Русский</a></nav><!--/LANGS-->
+</footer>
+
+<script src="../assets/ciel.js"></script>
 <script>
 (function () {
-  var root = document.documentElement;
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var dawn = document.getElementById('dawn');
-  var stage = document.getElementById('stage');
-  var verse = document.getElementById('verse');
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Étoiles
-  var stars = document.getElementById('stars');
-  for (var s = 0; s < 90; s++) {
-    var star = document.createElement('i');
-    var size = Math.random() < 0.15 ? 3 : 2;
-    star.style.cssText = 'left:' + (Math.random() * 100) + '%;top:' + (Math.pow(Math.random(), 1.4) * 100) + '%;width:' + size + 'px;height:' + size + 'px;animation-delay:-' + (Math.random() * 5) + 's;animation-duration:' + (3.5 + Math.random() * 4) + 's';
-    stars.appendChild(star);
-  }
-
-  // Le verset, mot à mot
-  var quote = verse.querySelector('blockquote');
-  var cjk = /^(ja|zh)/.test(root.lang);
-  // Japonais et chinois : un caractère à la fois, la ponctuation collée à son voisin (jamais en début de ligne).
-  var words = cjk ? Array.from(quote.textContent).reduce(function (out, ch) {
-    var last = out[out.length - 1];
-    if (last && (/^[。、，．・：；！？」』）】〕]$/.test(ch) || /[「『（【〔]$/.test(last))) out[out.length - 1] = last + ch;
-    else out.push(ch);
-    return out;
-  }, []) : quote.textContent.replace(/ ([:!?])/g, ' $1').split(' ');
-  quote.setAttribute('aria-label', quote.textContent);
-  quote.textContent = '';
-  var spans = words.map(function (word, i) {
-    var span = document.createElement('span');
-    span.className = 'w';
-    span.setAttribute('aria-hidden', 'true');
-    span.textContent = word;
-    quote.appendChild(span);
-    if (!cjk && i < words.length - 1) quote.appendChild(document.createTextNode(' '));
-    return span;
-  });
-
-  function clamp(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
-  function ramp(a, b, x) { var t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); }
-  function mix(a, b, t) {
-    return 'rgb(' + a.map(function (v, i) { return Math.round(v + (b[i] - v) * t); }).join(',') + ')';
-  }
-  var PAPER = [251, 246, 238], INK = [43, 36, 32], INK_SOFT = [110, 90, 80], PALE = [222, 205, 208];
-  var HILLS = [
-    [[52, 40, 74], [240, 205, 185]],
-    [[36, 30, 58], [246, 226, 212]],
-    [[22, 19, 40], [251, 246, 238]]
-  ];
-
-  function paint(p) {
-    var st = stage.style;
-    st.setProperty('--o-night', (1 - ramp(0.08, 0.5, p)).toFixed(3));
-    st.setProperty('--o-rose', (ramp(0.05, 0.4, p) * (1 - ramp(0.58, 0.92, p))).toFixed(3));
-    // Le soleil part caché sous l'horizon et s'arrête à moitié levé, comme le symbole.
-    st.setProperty('--sun-y', (26 - ramp(0.1, 0.95, p) * 29).toFixed(2));
-    var day = ramp(0.66, 0.76, p);
-    st.setProperty('--fg', mix(PAPER, INK, day));
-    st.setProperty('--fg-soft', mix(PALE, INK_SOFT, day));
-    var light = ramp(0.35, 0.95, p);
-    HILLS.forEach(function (h, i) { st.setProperty('--hill-' + (i + 1), mix(h[0], h[1], light)); });
-    st.setProperty('--o-title', (1 - ramp(0.04, 0.14, p)).toFixed(3));
-    st.setProperty('--o-hint', (1 - ramp(0.01, 0.06, p)).toFixed(3));
-    st.setProperty('--o-ref', ramp(0.56, 0.66, p).toFixed(3));
-    var head = (p - 0.16) / 0.38 * (spans.length + 1);
-    spans.forEach(function (span, i) {
-      var t = ramp(0, 1, (head - i) / 2);
-      span.style.opacity = t.toFixed(3);
-      span.style.transform = 'translate3d(0,' + ((1 - t) * 14).toFixed(1) + 'px,0)';
-      span.style.filter = t < 1 ? 'blur(' + ((1 - t) * 6).toFixed(1) + 'px)' : 'none';
-    });
-    document.querySelector('meta[name=theme-color]').content = p > 0.6 ? '#F3D9C8' : '#14132B';
-  }
-
-  // Dérive douce des objets pendant le défilement
-  var drifters = [].slice.call(document.querySelectorAll('[data-drift]'));
-  var rest = { 'share-card': ' rotate(3deg)', 'fav-list': ' rotate(-4deg)' };
-  function drift() {
-    var mid = window.innerHeight / 2;
-    drifters.forEach(function (el) {
-      var r = el.getBoundingClientRect();
-      if (r.bottom < -200 || r.top > window.innerHeight + 200) return;
-      var d = (r.top + r.height / 2 - mid) * parseFloat(el.dataset.drift);
-      el.style.transform = 'translate3d(0,' + d.toFixed(1) + 'px,0)' + (rest[el.className] || '');
-    });
-  }
-
-  var ticking = false;
-  function frame() {
-    ticking = false;
-    var span = dawn.offsetHeight - window.innerHeight;
-    paint(span > 0 ? clamp(window.scrollY / span) : 1);
-    drift();
-  }
-  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
-
-  if (reduced) {
-    paint(1);
-  } else {
-    frame();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-  }
-
-  // Les 365 matins
-  var dots = document.getElementById('dots');
-  var now = new Date();
-  var today = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 864e5);
-  if (today > 365) today = 365;
-  for (var d = 1; d <= 365; d++) {
-    var li = document.createElement('li');
-    li.style.setProperty('--i', d);
-    if (d < today) li.className = 'past';
-    if (d === today) li.className = 'today';
-    dots.appendChild(li);
-  }
-  var note = document.getElementById('dots-note');
-  note.innerHTML = note.dataset.today.replace('{date}',
-    now.toLocaleDateString(root.lang, { weekday: 'long', day: 'numeric', month: 'long' }));
-
-  // Apparitions à l'entrée dans l'écran
-  var watched = [].slice.call(document.querySelectorAll('.reveal, #dots, #halo'));
-  if ('IntersectionObserver' in window && !reduced) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  // Le titre apparaît mot à mot, comme le verset dans l'app.
+  var title = document.getElementById('title');
+  if (!still) {
+    title.setAttribute('aria-label', title.textContent);
+    var n = 0;
+    [].forEach.call(title.children, function (line) {
+      var words = line.textContent.split(' ');
+      line.textContent = '';
+      line.setAttribute('aria-hidden', 'true');
+      words.forEach(function (word, i) {
+        var span = document.createElement('span');
+        span.className = 'w';
+        span.style.setProperty('--n', n++);
+        span.textContent = word;
+        line.append(span, i < words.length - 1 ? ' ' : '');
       });
-    }, { threshold: 0.2, rootMargin: '0px 0px -8% 0px' });
-    watched.forEach(function (el) { io.observe(el); });
-  } else {
-    watched.forEach(function (el) { el.classList.add('in'); });
+    });
   }
 
-  // Les versets qui se relaient
-  if (!reduced) {
-    var figs = [].slice.call(document.querySelectorAll('#rotor figure'));
-    var current = 0;
-    setInterval(function () {
-      if (document.hidden) return;
-      figs[current].classList.remove('on');
-      current = (current + 1) % figs.length;
-      figs[current].classList.add('on');
-    }, 6500);
+  // Les ciels de la page : [hauteur du soleil, nuages, houle, lune, horizon, côté, brume], puis l'assombrissement sous le texte.
+  // Du lever du soleil à la lune : la page est une journée. Réglages de départ : App/SkyScene.swift.
+  var wide = innerWidth >= 900;
+  var SKIES = {
+    start:   [[-.16, .50, .08, 0, .62, wide ? .36 : .04, 0], 0],
+    open:    [[.045, .52, .10, 0, wide ? .62 : .66, wide ? .36 : .04, 0], 0],
+    verse:   [[wide ? .13 : .06, .52, .10, 0, wide ? .58 : .62, wide ? .46 : .10, 0], .30],
+    bible:   [[.50, .52, .12, 0, .60, .22, 0], wide ? .34 : .24],
+    prayers: [[-.04, .55, .08, 0, .62, wide ? .15 : -.10, 0], wide ? .40 : .30],
+    night:   [[-.5, .30, .05, 1, .50, wide ? .50 : .16, 0], .12],
+    free:    [[-.5, .42, .04, 1, .52, wide ? .56 : .16, 0], .18]
+  };
+
+  var canvas = document.getElementById('sky'), shade = document.getElementById('shade'), sky = null;
+  try { sky = Ciel(canvas); } catch (e) { sky = null; }
+  var sections = [].slice.call(document.querySelectorAll('[data-scene]'));
+  var now = (still ? SKIES.open : SKIES.start)[0].slice(), dim = 0, chosen = null;
+
+  function smooth(x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }
+
+  // Petit écran : l'horizon monte avec le texte, comme dans l'app (SkyScene.keepingOnSea). Jamais de texte sur le soleil.
+  function onSea(section) {
+    var scene = SKIES[section.dataset.scene], a = scene[0], text = section.firstElementChild;
+    if (chosen && section.dataset.scene === 'prayers') a = chosen;
+    if (wide || a[3] || !section.classList.contains('two')) return [a, scene[1]];
+    var r = text.getBoundingClientRect(), h = canvas.clientHeight;
+    if (r.bottom < h * .08) return [a, scene[1]];
+    a = a.slice();
+    a[4] = Math.max(a[4], Math.min(1.12, 1 - r.top / h + .11));
+    return [a, scene[1]];
   }
+
+  // Le ciel voulu à cet endroit de la page : il reste posé sur chaque partie et change entre deux.
+  function wanted() {
+    var mid = innerHeight / 2, from = sections[0], to = from, t = 0;
+    for (var i = 0; i < sections.length; i++) {
+      var r = sections[i].getBoundingClientRect();
+      if (r.top <= mid) { from = to = sections[i]; t = 0; }
+      if (r.top > mid && r.top < mid + innerHeight * .5) { to = sections[i]; t = smooth(1 - (r.top - mid) / (innerHeight * .5)); break; }
+    }
+    var a = onSea(from), b = onSea(to);
+    return [a[0].map(function (v, k) { return v + (b[0][k] - v) * t; }), a[1] + (b[1] - a[1]) * t];
+  }
+
+  // Taille de l'image calculée : plafonnée, puis réduite si l'appareil ne suit pas.
+  var quality = 1, lastWidth = 0;
+  function fit() {
+    if (!sky) return;
+    var w = canvas.clientWidth, h = canvas.clientHeight;
+    var scale = Math.min(devicePixelRatio || 1, 2, Math.sqrt(900000 / (w * h))) * quality;
+    sky.size(Math.round(w * scale), Math.round(h * scale));
+    lastWidth = w;
+  }
+
+  var last = 0, clock = 40, slow = 0, frames = 0;
+  function frame(t) {
+    requestAnimationFrame(frame);
+    if (t - last < 30) return;               // 30 images par seconde suffisent à la mer
+    var dt = Math.min((t - last) / 1000, .1);
+    if (last && ++frames > 10) {
+      slow = t - last > 55 ? slow + 1 : Math.max(0, slow - 1);
+      if (slow > 12 && quality > .4) { quality *= .75; slow = 0; fit(); }
+    }
+    last = t;
+    paint(dt);
+  }
+  function paint(dt) {
+    var goal = wanted(), step = still ? 1 : 1 - Math.exp(-dt * 2.6);
+    var quick = still ? 1 : 1 - Math.exp(-dt * 9);   // l'horizon suit le texte de près
+    now = now.map(function (v, k) { return v + (goal[0][k] - v) * (k === 4 && !wide ? quick : step); });
+    dim += (goal[1] - dim) * step;
+    shade.style.setProperty('--dim', dim.toFixed(3));
+    if (!still) clock += dt;
+    if (sky) sky.draw({ e: now[0], c: now[1], s: now[2], m: now[3], y: now[4], x: now[5], f: now[6] }, clock);
+  }
+
+  fit();
+  addEventListener('resize', function () { if (canvas.clientWidth !== lastWidth) { fit(); paint(0); } });
+  if (still) { paint(0); addEventListener('scroll', function () { paint(0); }, { passive: true }); }
+  else requestAnimationFrame(frame);
+
+  // Toucher un moment : le ciel prend celui de sa prière.
+  var buttons = [].slice.call(document.querySelectorAll('#moments button')), answer = document.getElementById('answer');
+  buttons.forEach(function (button) {
+    button.addEventListener('click', function () {
+      buttons.forEach(function (b) { b.setAttribute('aria-pressed', b === button); });
+      chosen = JSON.parse(button.dataset.sky);
+      if (!wide && chosen[3]) { chosen[4] = .55; chosen[5] = .16; }   // petit écran : la lune reste au-dessus du titre
+      if (wide) chosen[5] = .15;             // écran large : le soleil se pose entre le texte et le téléphone
+      answer.textContent = answer.dataset.in + button.dataset.prayer;
+      if (still) paint(0);
+    });
+  });
 })();
 </script>
 </body>

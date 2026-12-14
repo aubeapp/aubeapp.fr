@@ -11,7 +11,7 @@ import datetime, html, json, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser(
-    "~/Projects/Bible/VersetDuJour/App/Verses.json")
+    "~/Projects/Bible/VersetDuJour/App/Resources/Verses/fr.lproj/Verses.json")
 SITE = "https://aubeapp.fr"
 STORE = "https://apps.apple.com/fr/app/aube-verset-du-jour/id6824431832?ct=site-verset"
 MONTHS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août",
@@ -54,7 +54,7 @@ def head(title, desc, path, extra=""):
 <meta property="og:title" content="{E(title)}">
 <meta property="og:description" content="{E(desc)}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{SITE}/assets/og-aube.jpg">
+<meta property="og:image" content="{SITE}/assets/og-aube-2.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/icon-180.png">
 <link rel="apple-touch-icon" href="/assets/icon-180.png">
@@ -67,9 +67,9 @@ def head(title, desc, path, extra=""):
 
 def cta():
     return f"""<section class="cta">
-  <p class="cta-kicker">Chaque matin à 6 h</p>
+  <p class="cta-kicker">Chaque jour, à votre heure</p>
   <h2>Recevez le verset du jour sur votre iPhone.</h2>
-  <p>Aube vous envoie un verset de la Bible chaque matin. Gratuite, sans compte, sans publicité.</p>
+  <p>Aube vous envoie un verset chaque jour. Vous y trouvez aussi des prières catholiques et la Bible entière. Gratuite, sans compte, sans publicité.</p>
   <a class="store" href="{STORE}">{APPLE}Télécharger dans l’App Store</a>
 </section>
 """
@@ -137,7 +137,7 @@ today_path = "/verset-du-jour/"
 first = days[0]
 write(today_path, head(
     "Verset du jour : le verset biblique d’aujourd’hui | Aube",
-    "Le verset biblique du jour, chaque jour de l’année, dans la traduction Louis Segond. Recevez-le chaque matin à 6 h avec Aube, l’app gratuite.",
+    "Le verset biblique du jour, chaque jour de l’année, dans la traduction Louis Segond. Recevez-le chaque jour avec Aube, l’app gratuite.",
     today_path, jsonld({"@context": "https://schema.org", "@type": "CollectionPage", "name": "Verset du jour",
                         "url": SITE + today_path, "inLanguage": "fr"})) + f"""<main>
 <header class="day-head">
@@ -184,7 +184,7 @@ for t in THEMES:
         for i in t["verses"])
     others = "".join(f'<a href="/versets-bibliques/{o["slug"]}/">{E(o["short"])}</a>' for o in THEMES if o is not t)
     n = len(t["verses"])
-    desc = f"{n} versets bibliques sur {t['short']}, dans la traduction Louis Segond. {t['intro']} Recevez un verset chaque matin avec Aube."
+    desc = f"{n} versets bibliques sur {t['short']}, dans la traduction Louis Segond. {t['intro']} Recevez un verset chaque jour avec Aube."
     ld = jsonld({"@context": "https://schema.org", "@type": "CollectionPage", "name": t["title"], "url": SITE + path, "inLanguage": "fr",
                  "hasPart": [{"@type": "Quotation", "text": verses[i]["text"], "citation": verses[i]["reference"] + " (Louis Segond 1910)"} for i in t["verses"]]})
     write(path, head(f"{t['title']} : {n} versets (Louis Segond) | Aube", desc, path, ld) + f"""<main>
